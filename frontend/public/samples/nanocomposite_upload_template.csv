@@ -1,0 +1,4 @@
+# Template for UTM Mechanical, MDR Cure (t90) & Antimicrobial Training CSV
+nr_latex_phr,nanolignin_phr,mos2_nanosheets_phr,tannic_acid_phr,binary_accelerator_phr,tensile_strength_mpa,modulus_300_mpa,elongation_break_pct,cure_time_t90_min,antimicrobial_index
+100,3.0,1.0,1.2,1.5,27.2,3.68,625,10.6,0.81
+100,4.0,1.5,1.5,1.5,28.6,3.95,595,10.1,0.88

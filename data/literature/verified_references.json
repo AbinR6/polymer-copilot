@@ -1,0 +1,304 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-22",
+    "sources": [
+      "OpenAlex API via literature-search-openalex CLI (https://help.openalex.org/)",
+      "PubChem PUG-REST via pubchem-database CLI (https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest)"
+    ],
+    "note": "All bibliographic records and chemical identifiers in this file were retrieved directly from OpenAlex and PubChem APIs."
+  },
+  "researcher": {
+    "openalex_id": "https://openalex.org/A5075330142",
+    "display_name": "Abi Santhosh Aprem",
+    "orcid": "https://orcid.org/0000-0003-0713-8857",
+    "works_count": 43,
+    "cited_by_count": 1348,
+    "institution": "HLL Lifecare (India)",
+    "institution_ror": "https://ror.org/00fz6qg20",
+    "verification_status": "verified_openalex"
+  },
+  "publications": [
+    {
+      "openalex_id": "https://openalex.org/W4411010943",
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2025.144878",
+      "title": "Polyester/cotton blended fabrics coated with natural rubber latex containing lignin nanoparticles and molybdenum disulfide nanosheets for medical and protective applications",
+      "year": 2025,
+      "journal": "International Journal of Biological Macromolecules",
+      "volume": "318",
+      "issue": "Pt 2",
+      "pages": "144878",
+      "cited_by_count": 8,
+      "is_oa": false,
+      "authors": [
+        "A.S. Sethulekshmi",
+        "Selvakumar Gopalsamy",
+        "B.D.S. Deeraj",
+        "Kuruvilla Joseph",
+        "Abi Santhosh Aprem",
+        "Suja Bhargavan Sisupal",
+        "Febin P. Jacob",
+        "Vinay Deep Punetha",
+        "Rakshit Pathak",
+        "Appukuttan Saritha"
+      ],
+      "verification_status": "verified_openalex"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4402675662",
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2024.135887",
+      "title": "Green synthesis of multifunctional natural rubber-lignin nanocomposites: A sustainable approach for waste reduction",
+      "year": 2024,
+      "journal": "International Journal of Biological Macromolecules",
+      "volume": "280",
+      "issue": "Pt 2",
+      "pages": "135887",
+      "cited_by_count": 28,
+      "is_oa": false,
+      "authors": [
+        "A.S. Sethulekshmi",
+        "Kuruvilla Joseph",
+        "Abi Santhosh Aprem",
+        "Suja Bhargavan Sisupal",
+        "Appukuttan Saritha"
+      ],
+      "verification_status": "verified_openalex"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4392881657",
+      "doi": "https://doi.org/10.1016/j.eurpolymj.2024.112943",
+      "title": "Biomaterials assisted 2D materials exfoliation: Reinforcing agents for polymer matrices",
+      "year": 2024,
+      "journal": "European Polymer Journal",
+      "volume": "210",
+      "issue": null,
+      "pages": "112943",
+      "cited_by_count": 13,
+      "is_oa": false,
+      "authors": [
+        "A.S. Sethulekshmi",
+        "Febin P. Jacob",
+        "Kuruvilla Joseph",
+        "Abi Santhosh Aprem",
+        "Suja Bhargavan Sisupal",
+        "Appukuttan Saritha"
+      ],
+      "verification_status": "verified_openalex"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4281609670",
+      "doi": "https://doi.org/10.1016/j.jconrel.2022.05.047",
+      "title": "MoS2 based nanomaterials: Advanced antibacterial agents for future",
+      "year": 2022,
+      "journal": "Journal of Controlled Release",
+      "volume": "348",
+      "issue": null,
+      "pages": "158-185",
+      "cited_by_count": 143,
+      "is_oa": false,
+      "authors": [
+        "A.S. Sethulekshmi",
+        "Appukuttan Saritha",
+        "Kuruvilla Joseph",
+        "Abi Santhosh Aprem",
+        "Suja Bhargavan Sisupal"
+      ],
+      "verification_status": "verified_openalex"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4310808580",
+      "doi": "https://doi.org/10.1016/j.indcrop.2022.115978",
+      "title": "Tannic acid as a green exfoliating agent: A sustainable pathway towards the development of natural rubber- molybdenum disulfide nanocomposites",
+      "year": 2022,
+      "journal": "Industrial Crops and Products",
+      "volume": "192",
+      "issue": null,
+      "pages": "115978",
+      "cited_by_count": 33,
+      "is_oa": false,
+      "authors": [
+        "A.S. Sethulekshmi",
+        "Appukuttan Saritha",
+        "Kuruvilla Joseph",
+        "Abi Santhosh Aprem",
+        "Suja Bhargavan Sisupal",
+        "G Sidharth",
+        "Vidhu S Nair"
+      ],
+      "verification_status": "verified_openalex"
+    },
+    {
+      "openalex_id": "https://openalex.org/W4310017135",
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2022.11.054",
+      "title": "Multifunctional role of tannic acid in improving the mechanical, thermal and antimicrobial properties of natural rubber-molybdenum disulfide nanocomposites",
+      "year": 2022,
+      "journal": "International Journal of Biological Macromolecules",
+      "volume": "225",
+      "issue": null,
+      "pages": "351-360",
+      "cited_by_count": 33,
+      "is_oa": false,
+      "authors": [
+        "A.S. Sethulekshmi",
+        "Appukuttan Saritha",
+        "Kuruvilla Joseph",
+        "Abi Santhosh Aprem",
+        "Suja Bhargavan Sisupal",
+        "Vidhu S Nair",
+        "Sidharth G"
+      ],
+      "verification_status": "verified_openalex"
+    },
+    {
+      "openalex_id": "https://openalex.org/W2295142136",
+      "doi": "https://doi.org/10.1016/j.polymertesting.2016.03.010",
+      "title": "The fabrication and properties of natural rubber-clay nanocomposites",
+      "year": 2016,
+      "journal": "Polymer Testing",
+      "volume": "51",
+      "issue": null,
+      "pages": "165-173",
+      "cited_by_count": 82,
+      "is_oa": false,
+      "authors": [
+        "Soney C. George",
+        "Regitha Rajan",
+        "Abi Santhosh Aprem",
+        "Sabu Thomas",
+        "Sung Soo Kim"
+      ],
+      "verification_status": "verified_openalex"
+    },
+    {
+      "openalex_id": "https://openalex.org/W1892402461",
+      "doi": "https://doi.org/10.1016/j.contraception.2015.08.014",
+      "title": "Controlled release of copper from an intrauterine device using a biodegradable polymer",
+      "year": 2015,
+      "journal": "Contraception",
+      "volume": "92",
+      "issue": "6",
+      "pages": "585-588",
+      "cited_by_count": 30,
+      "is_oa": true,
+      "authors": [
+        "Reshmi Ramakrishnan",
+        "Bharaniraja B",
+        "Abi Santhosh Aprem"
+      ],
+      "verification_status": "verified_openalex"
+    },
+    {
+      "openalex_id": "https://openalex.org/W1972988166",
+      "doi": "https://doi.org/10.1016/j.ijgo.2014.11.023",
+      "title": "A clinical study assessing the efficacy of a new variant of the levonorgestrel intrauterine system for abnormal uterine bleeding",
+      "year": 2015,
+      "journal": "International Journal of Gynecology & Obstetrics",
+      "volume": "129",
+      "issue": "2",
+      "pages": "114-117",
+      "cited_by_count": 6,
+      "is_oa": false,
+      "authors": [
+        "Rajmohan Gopimohan",
+        "Amrutha Chandran",
+        "Joyce Jacob",
+        "Sunil Bhaskar",
+        "Rajeev Aravindhakshan",
+        "Abi S. Aprem"
+      ],
+      "verification_status": "verified_openalex"
+    }
+  ],
+  "chemicals": [
+    {
+      "cid": 23978,
+      "display_name": "Copper (Cu)",
+      "pubchem_title": "Copper",
+      "molecular_formula": "Cu",
+      "molecular_weight": "63.55",
+      "canonical_smiles": "[Cu]",
+      "inchikey": "RYGMFSIKBFXOCR-UHFFFAOYSA-N",
+      "iupac_name": "copper",
+      "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/23978",
+      "research_role": "Active metallic copper wire/sleeve in CuT380 IUDs",
+      "verification_status": "verified_pubchem"
+    },
+    {
+      "cid": 27099,
+      "display_name": "Copper(2+) Ion (Cu2+)",
+      "pubchem_title": "Copper(2+)",
+      "molecular_formula": "Cu+2",
+      "molecular_weight": "63.55",
+      "canonical_smiles": "[Cu+2]",
+      "inchikey": "JPVYNHNXODAKFH-UHFFFAOYSA-N",
+      "iupac_name": "copper(2+)",
+      "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/27099",
+      "research_role": "Released bioactive cupric species governed by PLGA coating diffusion",
+      "verification_status": "verified_pubchem"
+    },
+    {
+      "cid": 13109,
+      "display_name": "Levonorgestrel",
+      "pubchem_title": "Levonorgestrel",
+      "molecular_formula": "C21H28O2",
+      "molecular_weight": "312.4",
+      "canonical_smiles": "CCC12CCC3C(C1CCC2(C#C)O)CCC4=CC(=O)CCC34",
+      "inchikey": "WWYNJERNGUHSAO-XUDSTZEESA-N",
+      "iupac_name": "(8R,9S,10R,13S,14S,17R)-13-ethyl-17-ethynyl-17-hydroxy-1,2,6,7,8,9,10,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-3-one",
+      "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/13109",
+      "research_role": "Progestin API in hormonal intrauterine systems (LNG-IUS)",
+      "verification_status": "verified_pubchem"
+    },
+    {
+      "cid": 16129778,
+      "display_name": "Tannic Acid",
+      "pubchem_title": "Tannic Acid",
+      "molecular_formula": "C76H52O46",
+      "molecular_weight": "1701.2",
+      "canonical_smiles": "C1=C(C=C(C(=C1O)O)O)C(=O)OC2=CC(=CC(=C2O)O)C(=O)OCC3C(C(C(C(O3)OC(=O)C4=CC(=C(C(=C4)OC(=O)C5=CC(=C(C(=C5)O)O)O)O)O)OC(=O)C6=CC(=C(C(=C6)OC(=O)C7=CC(=C(C(=C7)O)O)O)O)O)OC(=O)C8=CC(=C(C(=C8)OC(=O)C9=CC(=C(C(=C9)O)O)O)O)O)OC(=O)C1=CC(=C(C(=C1)OC(=O)C1=CC(=C(C(=C1)O)O)O)O)O",
+      "inchikey": "LRBQNJMCXXYXIU-PPKXGCFTSA-N",
+      "iupac_name": "[2,3-dihydroxy-5-[[(2R,3R,4S,5R,6S)-3,4,5,6-tetrakis[[3,4-dihydroxy-5-(3,4,5-trihydroxybenzoyl)oxybenzoyl]oxy]oxan-2-yl]methoxycarbonyl]phenyl] 3,4,5-trihydroxybenzoate",
+      "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/16129778",
+      "research_role": "Bio-derived green exfoliating & antimicrobial polyphenol agent",
+      "verification_status": "verified_pubchem"
+    },
+    {
+      "cid": 8857,
+      "display_name": "Ethyl Acetate",
+      "pubchem_title": "Ethyl Acetate",
+      "molecular_formula": "C4H8O2",
+      "molecular_weight": "88.11",
+      "canonical_smiles": "CCOC(=O)C",
+      "inchikey": "XEKOWRVHYACXOJ-UHFFFAOYSA-N",
+      "iupac_name": "ethyl acetate",
+      "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/8857",
+      "research_role": "Solvent used for PLGA dip-coating / casting solutions",
+      "verification_status": "verified_pubchem"
+    },
+    {
+      "cid": 14823,
+      "display_name": "Molybdenum Disulfide (MoS2)",
+      "pubchem_title": "Molybdenum disulfide",
+      "molecular_formula": "MoS2",
+      "molecular_weight": "160.1",
+      "canonical_smiles": "S=[Mo]=S",
+      "inchikey": "CWQXQMHSOZUFJS-UHFFFAOYSA-N",
+      "iupac_name": "bis(sulfanylidene)molybdenum",
+      "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/14823",
+      "research_role": "2D transition metal dichalcogenide nanosheet nanofiller",
+      "verification_status": "verified_pubchem"
+    },
+    {
+      "cid": 36797,
+      "display_name": "PLGA (Poly(lactide-co-glycolide))",
+      "pubchem_title": "Hydroxyacetic acid--2-hydroxypropanoic acid (1/1)",
+      "molecular_formula": "C5H10O6",
+      "molecular_weight": "166.13",
+      "canonical_smiles": "CC(C(=O)O)O.C(C(=O)O)O",
+      "inchikey": "XBBVURRQGJPTHH-UHFFFAOYSA-N",
+      "iupac_name": "2-hydroxyacetic acid;2-hydroxypropanoic acid",
+      "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/36797",
+      "research_role": "Biodegradable 75:25 copolymer film controlling initial copper burst release",
+      "verification_status": "verified_pubchem"
+    }
+  ]
+}

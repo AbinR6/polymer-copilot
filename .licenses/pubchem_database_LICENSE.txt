@@ -1,0 +1,3 @@
+PubChem Database Skill Notice
+Users should review PubChem citation guidelines and PUG-REST terms of use at https://pubchem.ncbi.nlm.nih.gov/docs/citation-guidelines and https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest.
+Recorded: 2026-12-22T14:01:00+05:30

@@ -1,0 +1,22 @@
+# Illustrative Demo Curve (synthesized from published qualitative behavior, not raw lab measurements)
+# Columns: time_days, uncoated_pct (Uncoated CuT380), plga_coated_pct (PLGA 75/25 Film-Coated CuT380)
+time_days,uncoated_pct,plga_coated_pct
+0.25,14.5,1.8
+0.5,21.8,2.9
+1,29.4,4.5
+2,37.6,6.8
+3,43.2,8.9
+5,51.0,12.6
+7,56.5,16.0
+10,63.2,20.8
+14,69.8,26.5
+21,77.1,35.4
+28,82.0,43.2
+35,85.4,50.1
+42,87.9,56.4
+49,89.8,62.1
+56,91.2,67.3
+63,92.3,71.9
+70,93.1,76.0
+80,94.0,81.1
+90,94.6,85.4

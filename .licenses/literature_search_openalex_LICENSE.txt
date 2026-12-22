@@ -1,0 +1,3 @@
+OpenAlex Skill Notice
+Users should review OpenAlex terms of service and data licensing at https://help.openalex.org/ and verify the license of any retrieved scholarly works for reuse restrictions.
+Recorded: 2026-12-22T14:01:00+05:30
