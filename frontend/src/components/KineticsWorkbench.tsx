@@ -55,11 +55,25 @@ function formatSeriesLabel(col: string): string {
   return SERIES_LABELS[col] ?? col.replace(/_/g, ' ');
 }
 
-function formatParams(model: KineticModelResult): string {
-  if (!model.params) return '—';
-  return Object.entries(model.params)
-    .map(([k, v]) => `${k}=${v.toFixed(4)}`)
-    .join(', ');
+function formatShortSeriesLabel(col: string): string {
+  if (col === 'plga_coated_pct') return 'PLGA 75/25';
+  if (col === 'uncoated_pct') return 'Uncoated CuT380';
+  return formatSeriesLabel(col);
+}
+
+function formatParamLines(model: KineticModelResult): string[] {
+  if (!model.params) return ['—'];
+  const unitMap: Record<string, string> = {
+    k0: ' %/day',
+    Qinf: '%',
+    k1: ' day⁻¹',
+    kH: ' %/day⁰·⁵',
+    k: ' day⁻ⁿ',
+    n: '',
+  };
+  return Object.entries(model.params).map(
+    ([k, v]) => `${k}=${v.toFixed(4)}${unitMap[k] ?? ''}`
+  );
 }
 
 export function KineticsWorkbench({ theme, engineMode, backendConfig }: KineticsWorkbenchProps) {
@@ -210,7 +224,7 @@ export function KineticsWorkbench({ theme, engineMode, backendConfig }: Kinetics
 
     // Active Observed points (inside <= 60% KP window) with regime markArea/markLine
     series.push({
-      name: `${formatSeriesLabel(dataset.activeSeries)} (Mt/M∞ ≤ 0.60)`,
+      name: `${formatShortSeriesLabel(dataset.activeSeries)} (≤60%)`,
       type: 'scatter',
       data: validKpPoints,
       symbolSize: 8,
@@ -286,7 +300,7 @@ export function KineticsWorkbench({ theme, engineMode, backendConfig }: Kinetics
 
     if (excludedKpPoints.length > 0) {
       series.push({
-        name: `${formatSeriesLabel(dataset.activeSeries)} (> 60% excluded)`,
+        name: `${formatShortSeriesLabel(dataset.activeSeries)} (>60% excl.)`,
         type: 'scatter',
         data: excludedKpPoints,
         symbol: 'circle',
@@ -349,17 +363,18 @@ export function KineticsWorkbench({ theme, engineMode, backendConfig }: Kinetics
         textStyle: { color: textColor, fontSize: 12, fontFamily: 'JetBrains Mono, monospace' },
       },
       legend: {
-        top: includeExportHeader ? 56 : 6,
+        top: includeExportHeader ? 54 : 4,
         left: 12,
         right: 12,
-        type: 'scroll',
+        type: 'plain',
+        itemGap: 10,
         textStyle: { color: mutedColor, fontSize: 11 },
       },
       grid: {
-        top: includeExportHeader ? 98 : 54,
+        top: includeExportHeader ? 108 : 66,
         left: 60,
         right: 20,
-        bottom: 52,
+        bottom: 50,
       },
       xAxis: {
         type: 'value',
@@ -379,7 +394,12 @@ export function KineticsWorkbench({ theme, engineMode, backendConfig }: Kinetics
         max: 105,
         interval: 20,
         nameTextStyle: { color: mutedColor, fontSize: 12, fontWeight: 500 },
-        axisLabel: { color: mutedColor, fontFamily: 'JetBrains Mono, monospace', fontSize: 11 },
+        axisLabel: {
+          color: mutedColor,
+          fontFamily: 'JetBrains Mono, monospace',
+          fontSize: 11,
+          formatter: (val: number) => (val <= 100 ? String(val) : ''),
+        },
         splitLine: { lineStyle: { color: gridColor, type: 'dashed' } },
       },
       dataZoom: includeExportHeader
@@ -453,6 +473,7 @@ export function KineticsWorkbench({ theme, engineMode, backendConfig }: Kinetics
           markLine: {
             silent: true,
             symbol: 'none',
+            label: { show: false },
             lineStyle: { color: mutedColor, width: 1 },
             data: [{ yAxis: 0 }],
           },
@@ -740,7 +761,7 @@ export function KineticsWorkbench({ theme, engineMode, backendConfig }: Kinetics
               </div>
             </div>
 
-            <EChartPanel ref={heroChartRef} option={heroOption} height="430px" themeMode={theme} />
+            <EChartPanel ref={heroChartRef} option={heroOption} height="448px" themeMode={theme} />
           </div>
 
           {/* Diagnostics + Residuals Row */}
@@ -762,7 +783,7 @@ export function KineticsWorkbench({ theme, engineMode, backendConfig }: Kinetics
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                     )}
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
                           Burst Release Diagnostic
                         </h3>
@@ -774,6 +795,9 @@ export function KineticsWorkbench({ theme, engineMode, backendConfig }: Kinetics
                           }`}
                         >
                           {fitResult.burst_diagnostics.severity} burst
+                        </span>
+                        <span className="font-mono text-[10px] text-slate-600 dark:text-slate-300">
+                          (burst if Q_early≥20% &amp; ratio≥2.2×, or ratio≥4.0×)
                         </span>
                       </div>
                       <p className="mt-1 font-mono text-xs tabular-nums text-slate-700 dark:text-slate-300">
@@ -800,16 +824,21 @@ export function KineticsWorkbench({ theme, engineMode, backendConfig }: Kinetics
               {/* Model Comparison Matrix */}
               <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827] xl:col-span-7">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                    Kinetic Model Comparison Matrix
-                  </h3>
+                  <div>
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                      Kinetic Model Comparison Matrix
+                    </h3>
+                    <p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-300">
+                      Korsmeyer–Peppas scored on n={fitResult.korsmeyer_peppas_window.included_count} points (Mt/M∞ ≤ 0.60); other models use all {fitResult.n_points} points.
+                    </p>
+                  </div>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400">
                     Click any row to inspect residuals
                   </span>
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[460px] border-collapse text-left text-xs">
+                  <table className="w-full border-collapse text-left text-xs">
                     <thead>
                       <tr className="border-b border-slate-200 text-[10px] font-medium uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:text-slate-400">
                         <th className="py-2 pr-2">Model</th>
@@ -832,12 +861,12 @@ export function KineticsWorkbench({ theme, engineMode, backendConfig }: Kinetics
                               m.status === 'ok' ? 'cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40' : 'opacity-60'
                             } ${isSelected ? 'bg-teal-50/40 dark:bg-teal-950/20' : ''}`}
                           >
-                            <td className="py-2.5 pr-3">
-                              <div className="flex items-center gap-1.5 font-medium text-slate-900 dark:text-slate-100">
-                                <span>{m.name}</span>
+                            <td className="py-2.5 pr-2">
+                              <div className="flex flex-wrap items-center gap-1 font-medium text-slate-900 dark:text-slate-100">
+                                <span className="whitespace-nowrap">{m.name}</span>
                                 {isBest && (
-                                  <span className="rounded bg-teal-600/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-teal-700 dark:bg-teal-400/15 dark:text-teal-300">
-                                    BEST
+                                  <span className="whitespace-nowrap rounded bg-teal-600/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-teal-700 dark:bg-teal-400/15 dark:text-teal-300">
+                                    {m.id === 'korsmeyer_peppas' ? 'BEST (≤60% fit)' : 'BEST'}
                                   </span>
                                 )}
                               </div>
@@ -845,26 +874,30 @@ export function KineticsWorkbench({ theme, engineMode, backendConfig }: Kinetics
                                 {m.equation}
                               </div>
                             </td>
-                            <td className="px-2 py-2.5 text-right font-mono tabular-nums font-medium text-slate-900 dark:text-slate-100">
+                            <td className="px-1.5 py-2.5 text-right font-mono tabular-nums font-medium text-slate-900 dark:text-slate-100">
                               {m.r2 != null ? m.r2.toFixed(4) : '—'}
                             </td>
-                            <td className="px-2 py-2.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
+                            <td className="px-1.5 py-2.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                               {m.rmse != null ? `${m.rmse.toFixed(2)}%` : '—'}
                             </td>
-                            <td className="px-2 py-2.5 font-mono text-[11px] tabular-nums text-slate-700 dark:text-slate-300">
-                              {formatParams(m)}
+                            <td className="px-1.5 py-2.5 font-mono text-[11px] tabular-nums text-slate-700 dark:text-slate-300">
+                              {formatParamLines(m).map((line, i) => (
+                                <div key={i} className="whitespace-nowrap">
+                                  {line}
+                                </div>
+                              ))}
                             </td>
-                            <td className="px-2 py-2.5 text-center font-mono text-[11px] tabular-nums text-slate-600 dark:text-slate-400">
+                            <td className="px-1.5 py-2.5 text-center font-mono text-[11px] tabular-nums text-slate-600 dark:text-slate-400">
                               {m.points_used ?? '—'}
                               {m.points_excluded ? ` (-${m.points_excluded})` : ''}
                             </td>
-                            <td className="py-2.5 pl-2">
+                            <td className="py-2.5 pl-1.5">
                               {m.mechanism ? (
                                 <span className="inline-flex rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-800 dark:bg-slate-800 dark:text-slate-200">
                                   {m.mechanism}
                                 </span>
                               ) : (
-                                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                                <span className="text-[11px] text-slate-600 dark:text-slate-300">
                                   {m.error ?? 'Full-curve empirical fit'}
                                 </span>
                               )}

@@ -86,3 +86,17 @@
 - [x] GitHub Repository: `https://github.com/AbinR6/polymer-copilot`
 - [x] GitHub Actions Run (Initial Deploy): `https://github.com/AbinR6/polymer-copilot/actions/runs/51013148077` (green: `build` 17s, `deploy` 11s)
 - [x] Live GitHub Pages URL: `https://abinr6.github.io/polymer-copilot/` (HTTP 200 across all pages/CSVs/JSON + visual verification across all 3 tabs in Browser Mode)
+
+## Live Local Presentation Prep (GitHub Pages + Loopback FastAPI)
+**Status:** Completed (2026-12-22)
+
+### Changes Made (Local Only)
+- `backend/app/main.py`: Added `allow_private_network=True` to `CORSMiddleware` and `private_network_access_middleware` so Chromium Private/Local Network Access (`Access-Control-Request-Private-Network: true`) returns `Access-Control-Allow-Private-Network: true` **only** for origins in `ALLOWED_ORIGINS` (stripping it for untrusted origins, zero wildcard `*`).
+- `backend/tests/test_api.py`: Added `test_cors_and_private_network_access_preflight` verifying trusted (`https://abinr6.github.io`) vs untrusted (`https://evil.example.com`) `OPTIONS` preflight headers.
+- `scripts/present-local.ps1`: Added one-command presentation launcher binding strictly to `127.0.0.1:8000`, reusing healthy existing backend or reporting PID conflict, clearing session `POLYMER_COPILOT_API_KEY`, setting `ALLOWED_ORIGINS`, polling `/health`, opening `https://abinr6.github.io/polymer-copilot/`, and terminating only its child Uvicorn process tree on exit.
+
+### Verification Results
+- `uv run pytest -v`: **8/8 passed**.
+- `curl.exe` checks against `127.0.0.1:8000`: `/health` (`200 OK`), `OPTIONS /api/kinetics/fit` trusted origin (`200 OK` with `Access-Control-Allow-Origin: https://abinr6.github.io` & `Access-Control-Allow-Private-Network: true`), untrusted origin (`400 Bad Request` without allow headers), `POST /api/kinetics/fit` (`200 OK`), `POST /api/nanocomposite/predict` (`200 OK`).
+- Live browser E2E (`https://abinr6.github.io/polymer-copilot/` -> `http://127.0.0.1:8000`): Verified green `Local Engine Connected (SciPy 1.18.1)`, Tab 1 `SciPy NLLS`, Tab 2 `scikit-learn GP`, and `0` CORS/PNA errors (noting Chromium's interactive Local Network Access permission prompt requires clicking **Allow**).
+- Port `8000` stopped cleanly after QA (`0` listening sockets).

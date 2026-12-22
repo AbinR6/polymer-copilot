@@ -32,6 +32,7 @@ DEFAULT_DEMO_CSV = Path(__file__).resolve().parents[2] / "data" / "samples" / "n
 
 @dataclass
 class SurrogateState:
+    active_cols: list[str]
     scaler: StandardScaler
     models: dict[str, GaussianProcessRegressor]
     feature_bounds: dict[str, tuple[float, float]]
@@ -71,10 +72,17 @@ class NanocompositeSurrogate:
         if len(clean) > 2000:
             raise ValueError("CSV exceeds maximum supported row count (2000 rows).")
 
-        x_raw = clean[FEATURE_COLS].to_numpy(dtype=float)
-        if not np.all(np.isfinite(x_raw)):
+        x_full = clean[FEATURE_COLS].to_numpy(dtype=float)
+        if not np.all(np.isfinite(x_full)):
             raise ValueError("Feature columns must contain finite numeric values.")
 
+        # Drop zero-variance constant columns (e.g., fixed nr_latex_phr = 100) from GP features
+        col_stds = np.std(x_full, axis=0)
+        active_cols = [col for col, s in zip(FEATURE_COLS, col_stds) if float(s) > 1e-9]
+        if not active_cols:
+            active_cols = list(FEATURE_COLS)
+
+        x_raw = clean[active_cols].to_numpy(dtype=float)
         scaler = StandardScaler()
         x_scaled = scaler.fit_transform(x_raw)
 
@@ -85,7 +93,7 @@ class NanocompositeSurrogate:
                 raise ValueError(f"Target column '{target}' contains non-finite values.")
             y_scale = max(float(np.std(y)), 1e-3)
             kernel = ConstantKernel(y_scale ** 2, (1e-3, 1e6)) * Matern(
-                length_scale=np.ones(len(FEATURE_COLS)),
+                length_scale=np.ones(len(active_cols)),
                 length_scale_bounds=(0.1, 150.0),
                 nu=2.5,
             ) + WhiteKernel(noise_level=max((0.03 * y_scale) ** 2, 1e-6), noise_level_bounds=(1e-8, 1e2))
@@ -113,6 +121,7 @@ class NanocompositeSurrogate:
         neat_baseline = {col: round(float(neat_row[col]), 4) for col in TARGET_COLS}
 
         state = SurrogateState(
+            active_cols=active_cols,
             scaler=scaler,
             models=models,
             feature_bounds=bounds,
@@ -138,7 +147,7 @@ class NanocompositeSurrogate:
         if state is None:
             raise RuntimeError("Surrogate model has not been initialized.")
 
-        x_vec = np.array([[float(features[c]) for c in FEATURE_COLS]], dtype=float)
+        x_vec = np.array([[float(features[c]) for c in state.active_cols]], dtype=float)
         x_scaled = state.scaler.transform(x_vec)
 
         predictions: dict[str, dict[str, float]] = {}

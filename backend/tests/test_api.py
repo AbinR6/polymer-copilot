@@ -123,3 +123,33 @@ def test_api_key_guard_when_configured(monkeypatch: pytest.MonkeyPatch) -> None:
         json={"nr_latex_phr": 100, "nanolignin_phr": 3, "mos2_nanosheets_phr": 1, "tannic_acid_phr": 1, "binary_accelerator_phr": 1.5},
     )
     assert resp_auth.status_code == 200
+
+
+def test_cors_and_private_network_access_preflight() -> None:
+    trusted = client.options(
+        "/api/kinetics/fit",
+        headers={
+            "Origin": "https://abinr6.github.io",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type,x-api-key",
+            "Access-Control-Request-Private-Network": "true",
+        },
+    )
+    assert trusted.status_code == 200
+    assert trusted.headers.get("access-control-allow-origin") == "https://abinr6.github.io"
+    assert trusted.headers.get("access-control-allow-private-network") == "true"
+    allowed_headers = (trusted.headers.get("access-control-allow-headers") or "").lower()
+    assert "content-type" in allowed_headers
+    assert "x-api-key" in allowed_headers
+
+    untrusted = client.options(
+        "/api/kinetics/fit",
+        headers={
+            "Origin": "https://evil.example.com",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type,x-api-key",
+            "Access-Control-Request-Private-Network": "true",
+        },
+    )
+    assert "access-control-allow-origin" not in untrusted.headers
+    assert "access-control-allow-private-network" not in untrusted.headers

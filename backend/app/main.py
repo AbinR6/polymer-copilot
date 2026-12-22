@@ -53,13 +53,37 @@ app = FastAPI(
     description="SciPy pharmacokinetic fitting and scikit-learn elastomer nanocomposite surrogate.",
 )
 
+ALLOWED_ORIGINS = _get_allowed_origins()
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=_get_allowed_origins(),
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type", "X-API-Key"],
+    allow_private_network=True,
 )
+
+
+@app.middleware("http")
+async def private_network_access_middleware(request: Request, call_next):
+    """Allow Chromium Private Network Access preflights only for allowlisted origins."""
+    response = await call_next(request)
+    req_pna = request.headers.get("access-control-request-private-network", "").strip().lower()
+    origin = request.headers.get("origin", "").strip()
+    is_trusted = bool(origin) and origin in _get_allowed_origins()
+    if req_pna == "true" and is_trusted:
+        response.headers["Access-Control-Allow-Private-Network"] = "true"
+        existing_vary = response.headers.get("Vary", "")
+        if "Access-Control-Request-Private-Network" not in existing_vary:
+            response.headers["Vary"] = (
+                f"{existing_vary}, Access-Control-Request-Private-Network"
+                if existing_vary
+                else "Access-Control-Request-Private-Network"
+            )
+    elif "access-control-allow-private-network" in response.headers:
+        del response.headers["access-control-allow-private-network"]
+    return response
 
 surrogate = NanocompositeSurrogate()
 

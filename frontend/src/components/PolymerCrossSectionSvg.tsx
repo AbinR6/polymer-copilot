@@ -87,7 +87,7 @@ export function PolymerCrossSectionSvg({ formulation, theme }: PolymerCrossSecti
         </div>
         <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums">
           <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-            Exfoliation Index: {(exfoliationQuality * 100).toFixed(0)}%
+            Exfoliation Index (heuristic): {(exfoliationQuality * 100).toFixed(0)}%
           </span>
         </div>
       </div>
@@ -132,16 +132,16 @@ export function PolymerCrossSectionSvg({ formulation, theme }: PolymerCrossSecti
             {crosslinks.map((c, idx) => (
               <g key={`x-${idx}`} transform={`translate(${c.x.toFixed(1)}, ${c.y.toFixed(1)})`}>
                 <line
-                  x1="-5"
-                  y1="-4"
-                  x2="5"
-                  y2="4"
-                  stroke={isDark ? '#38BDF8' : '#0284C7'}
-                  strokeWidth="1.5"
+                  x1="-5.5"
+                  y1="-4.5"
+                  x2="5.5"
+                  y2="4.5"
+                  stroke={isDark ? '#38BDF8' : '#0369A1'}
+                  strokeWidth="1.8"
                   strokeLinecap="round"
-                  opacity="0.7"
+                  opacity="0.88"
                 />
-                <circle r="2.2" fill={isDark ? '#38BDF8' : '#0284C7'} opacity="0.85" />
+                <circle r="2.7" fill={isDark ? '#38BDF8' : '#0369A1'} opacity="0.95" />
               </g>
             ))}
           </g>
@@ -200,11 +200,22 @@ export function PolymerCrossSectionSvg({ formulation, theme }: PolymerCrossSecti
               </g>
             ))}
           </g>
+          <text
+            x="510"
+            y="247"
+            textAnchor="end"
+            fontSize="9.5"
+            fontFamily="JetBrains Mono, monospace"
+            fill={isDark ? '#94A3B8' : '#475569'}
+            opacity="0.85"
+          >
+            Schematic · not to scale
+          </text>
         </svg>
       </div>
 
       {/* Legend */}
-      <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-600 dark:text-slate-400">
+      <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-700 dark:text-slate-300">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-amber-600 dark:bg-amber-400" />
           Nanolignin ({nanolignin_phr.toFixed(1)} phr)
@@ -218,7 +229,7 @@ export function PolymerCrossSectionSvg({ formulation, theme }: PolymerCrossSecti
           Tannic Acid Interphase ({tannic_acid_phr.toFixed(1)} phr)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-sky-600 dark:bg-sky-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-sky-700 dark:bg-sky-400" />
           Sulfur Crosslinks ({binary_accelerator_phr.toFixed(1)} phr)
         </span>
       </div>

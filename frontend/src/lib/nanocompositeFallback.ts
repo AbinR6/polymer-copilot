@@ -52,6 +52,7 @@ function rbfKernel(a: number[], b: number[], lengthScale = 1.6): number {
 }
 
 export class BrowserNanocompositeSurrogate {
+  private activeCols: Array<(typeof FEATURE_COLS)[number]> = [];
   private means: number[] = [];
   private stds: number[] = [];
   private xScaled: number[][] = [];
@@ -81,20 +82,29 @@ export class BrowserNanocompositeSurrogate {
     this.sourceLabel = sourceLabel;
     this.isDemo = isDemo;
 
-    const xRaw = rows.map((r) => FEATURE_COLS.map((c) => r[c]));
-    this.means = FEATURE_COLS.map((_, j) => xRaw.reduce((acc, row) => acc + row[j], 0) / xRaw.length);
-    this.stds = FEATURE_COLS.map((_, j) => {
+    for (const col of FEATURE_COLS) {
+      const vals = rows.map((r) => r[col]);
+      this.bounds[col] = [Math.min(...vals), Math.max(...vals)];
+    }
+
+    // Drop zero-variance constant columns (e.g., fixed nr_latex_phr = 100)
+    const variedCols = FEATURE_COLS.filter((col) => {
+      const vals = rows.map((r) => r[col]);
+      const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const variance = vals.reduce((a, b) => a + (b - mean) ** 2, 0) / vals.length;
+      return Math.sqrt(variance) > 1e-9;
+    });
+    this.activeCols = variedCols.length > 0 ? variedCols : [...FEATURE_COLS];
+
+    const xRaw = rows.map((r) => this.activeCols.map((c) => r[c]));
+    this.means = this.activeCols.map((_, j) => xRaw.reduce((acc, row) => acc + row[j], 0) / xRaw.length);
+    this.stds = this.activeCols.map((_, j) => {
       const m = this.means[j];
       const v = xRaw.reduce((acc, row) => acc + (row[j] - m) ** 2, 0) / xRaw.length;
       return Math.max(Math.sqrt(v), 1e-4);
     });
 
     this.xScaled = xRaw.map((row) => row.map((v, j) => (v - this.means[j]) / this.stds[j]));
-
-    for (let j = 0; j < FEATURE_COLS.length; j++) {
-      const vals = xRaw.map((r) => r[j]);
-      this.bounds[FEATURE_COLS[j]] = [Math.min(...vals), Math.max(...vals)];
-    }
 
     // Neat baseline (minimum filler sum)
     let bestNeatIdx = 0;
@@ -129,7 +139,7 @@ export class BrowserNanocompositeSurrogate {
   }
 
   predict(input: FormulationInput): NanocompositePredictResponse {
-    const xVec = FEATURE_COLS.map((c, j) => (input[c] - this.means[j]) / this.stds[j]);
+    const xVec = this.activeCols.map((c, j) => (input[c] - this.means[j]) / this.stds[j]);
     const kStar = this.xScaled.map((xi) => rbfKernel(xVec, xi));
 
     // Posterior variance factor: 1 - k*^T K^-1 k*

@@ -37,15 +37,6 @@ const SLIDER_SPECS: Array<{
   hint: string;
 }> = [
   {
-    key: 'nr_latex_phr',
-    label: 'NR Latex Matrix',
-    unit: 'phr',
-    min: 90,
-    max: 110,
-    step: 1,
-    hint: 'Natural rubber latex base',
-  },
-  {
     key: 'nanolignin_phr',
     label: 'Nanolignin',
     unit: 'phr',
@@ -198,16 +189,17 @@ export function NanocompositeExplorer({
         textStyle: { color: mutedColor, fontSize: 11 },
       },
       radar: {
-        radius: '64%',
-        center: ['50%', '46%'],
+        radius: '66%',
+        center: ['50%', '48%'],
+        splitNumber: 4,
         indicator: [
           { name: 'Tensile (MPa)', max: 35 },
           { name: '300% Modulus', max: 5 },
           { name: 'Elongation (%)', max: 800 },
-          { name: 'Cure Speed', max: 100 },
+          { name: 'Cure Speed\n(outward = faster)', max: 100 },
           { name: 'Antimicrobial', max: 100 },
         ],
-        axisName: { color: mutedColor, fontSize: 11 },
+        axisName: { color: mutedColor, fontSize: 10.5, lineHeight: 13 },
         splitArea: { areaStyle: { color: isDark ? ['#0F172A', '#111827'] : ['#F8FAFC', '#FFFFFF'] } },
         splitLine: { lineStyle: { color: gridColor } },
         axisLine: { lineStyle: { color: gridColor } },
@@ -256,6 +248,7 @@ export function NanocompositeExplorer({
           data: prediction.predictions.tensile_strength_mpa,
           decimals: 2,
           higherBetter: true,
+          clampUnitInterval: false,
         },
         {
           label: '300% Modulus',
@@ -263,6 +256,7 @@ export function NanocompositeExplorer({
           data: prediction.predictions.modulus_300_mpa,
           decimals: 2,
           higherBetter: true,
+          clampUnitInterval: false,
         },
         {
           label: 'Elongation at Break',
@@ -270,6 +264,7 @@ export function NanocompositeExplorer({
           data: prediction.predictions.elongation_break_pct,
           decimals: 0,
           higherBetter: true,
+          clampUnitInterval: false,
         },
         {
           label: 'Cure Time (t₉₀)',
@@ -277,6 +272,7 @@ export function NanocompositeExplorer({
           data: prediction.predictions.cure_time_t90_min,
           decimals: 2,
           higherBetter: false,
+          clampUnitInterval: false,
         },
         {
           label: 'Antimicrobial Index',
@@ -284,6 +280,7 @@ export function NanocompositeExplorer({
           data: prediction.predictions.antimicrobial_index,
           decimals: 2,
           higherBetter: true,
+          clampUnitInterval: true,
         },
       ]
     : [];
@@ -354,7 +351,19 @@ export function NanocompositeExplorer({
               </button>
             </div>
 
-            {/* Sliders */}
+            {/* Fixed NR Matrix Base + Variable Sliders */}
+            <div className="mb-3.5 flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800/70">
+              <div>
+                <div className="font-medium text-slate-800 dark:text-slate-200">NR Latex Matrix</div>
+                <div className="text-[10px] text-slate-600 dark:text-slate-300">
+                  Fixed base reference (phr = parts per hundred rubber)
+                </div>
+              </div>
+              <span className="shrink-0 rounded bg-teal-600/10 px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-teal-800 dark:bg-teal-400/15 dark:text-teal-300">
+                100.0 phr
+              </span>
+            </div>
+
             <div className="space-y-3.5">
               {SLIDER_SPECS.map((s) => {
                 const bounds = prediction?.feature_bounds?.[s.key];
@@ -389,10 +398,10 @@ export function NanocompositeExplorer({
                       }
                       className="lab-slider w-full"
                     />
-                    <div className="mt-0.5 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
+                    <div className="mt-0.5 flex items-center justify-between text-[10px] text-slate-600 dark:text-slate-300">
                       <span>{s.hint}</span>
                       {bounds && (
-                        <span className="font-mono tabular-nums">
+                        <span className="font-mono font-medium tabular-nums">
                           train: {bounds[0]}–{bounds[1]}
                         </span>
                       )}
@@ -474,12 +483,14 @@ export function NanocompositeExplorer({
             {metricCards.map((c) => {
               const delta = c.data.value - c.data.baseline;
               const positiveOutcome = c.higherBetter ? delta >= 0 : delta <= 0;
+              const clampedLo = c.clampUnitInterval ? Math.max(0, c.data.value - c.data.std) : null;
+              const clampedHi = c.clampUnitInterval ? Math.min(1, c.data.value + c.data.std) : null;
               return (
                 <div
                   key={c.label}
                   className="rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#111827]"
                 >
-                  <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  <div className="text-[11px] font-medium text-slate-600 dark:text-slate-300">
                     {c.label}
                   </div>
                   <div className="mt-1 flex items-baseline gap-1 font-mono tabular-nums">
@@ -488,16 +499,18 @@ export function NanocompositeExplorer({
                     </span>
                     <span className="text-xs text-slate-500 dark:text-slate-400">{c.unit}</span>
                   </div>
-                  <div className="mt-1 flex items-center justify-between font-mono text-[10px] tabular-nums">
-                    <span className="text-slate-500 dark:text-slate-400">
-                      ±{c.data.std.toFixed(c.decimals === 0 ? 1 : 2)} σ
+                  <div className="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 font-mono text-[10px] tabular-nums">
+                    <span className="whitespace-nowrap text-slate-600 dark:text-slate-300">
+                      {c.clampUnitInterval && clampedLo != null && clampedHi != null
+                        ? `[${clampedLo.toFixed(2)}–${clampedHi.toFixed(2)}]`
+                        : `±${c.data.std.toFixed(c.decimals === 0 ? 1 : 2)} σ`}
                     </span>
                     <span
-                      className={
+                      className={`whitespace-nowrap ${
                         positiveOutcome
                           ? 'font-semibold text-emerald-700 dark:text-emerald-400'
                           : 'font-semibold text-amber-700 dark:text-amber-400'
-                      }
+                      }`}
                     >
                       {delta >= 0 ? '+' : ''}
                       {delta.toFixed(c.decimals)} vs neat
@@ -508,17 +521,70 @@ export function NanocompositeExplorer({
             })}
           </div>
 
-          {/* Radar Baseline Comparison */}
+          {/* Radar + % Change vs Neat NR Baseline */}
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-            <div className="mb-1 flex items-center justify-between">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                Multi-Property Radar vs Neat Natural Rubber Baseline
+                Multi-Property Radar &amp; % Change vs. Neat Natural Rubber Baseline
               </h3>
-              <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                Demo Surrogate
+              <span className="font-mono text-[11px] text-slate-600 dark:text-slate-300">
+                Demo Surrogate · Cure Speed outward = faster t₉₀
               </span>
             </div>
-            <EChartPanel option={radarOption} height="300px" themeMode={theme} />
+            <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
+              <div className="min-w-0 lg:col-span-6">
+                <EChartPanel option={radarOption} height="310px" themeMode={theme} />
+              </div>
+              <div className="min-w-0 space-y-2.5 lg:col-span-6">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                  % Change vs. Neat NR Baseline
+                </div>
+                {metricCards.map((c) => {
+                  const pct =
+                    c.data.baseline !== 0
+                      ? ((c.data.value - c.data.baseline) / Math.abs(c.data.baseline)) * 100
+                      : 0;
+                  const favorable = c.higherBetter ? pct >= 0 : pct <= 0;
+                  const barWidth = Math.min(100, Math.abs(pct) / 2);
+                  return (
+                    <div
+                      key={`bar-${c.label}`}
+                      className="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-slate-900/50"
+                    >
+                      <div className="mb-1 flex items-center justify-between text-xs">
+                        <span className="font-medium text-slate-800 dark:text-slate-200">
+                          {c.label}
+                        </span>
+                        <span
+                          className={`font-mono font-semibold tabular-nums ${
+                            favorable
+                              ? 'text-emerald-700 dark:text-emerald-400'
+                              : 'text-amber-700 dark:text-amber-400'
+                          }`}
+                        >
+                          {pct >= 0 ? '+' : ''}
+                          {pct.toFixed(1)}%
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                        <div
+                          className={`h-full rounded-full transition-all duration-200 ${
+                            favorable
+                              ? 'bg-teal-600 dark:bg-teal-400'
+                              : 'bg-amber-600 dark:bg-amber-400'
+                          }`}
+                          style={{ width: `${Math.max(barWidth, 4)}%` }}
+                        />
+                      </div>
+                      <div className="mt-1 flex justify-between font-mono text-[10px] tabular-nums text-slate-600 dark:text-slate-300">
+                        <span>Neat: {c.data.baseline.toFixed(c.decimals)}</span>
+                        <span>Active: {c.data.value.toFixed(c.decimals)} {c.unit}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </section>
       </div>
